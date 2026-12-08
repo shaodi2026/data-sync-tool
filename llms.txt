@@ -1,0 +1,27 @@
+# data-sync-tool
+
+> 零依赖 Python 数据同步工具：CSV/JSON 增量同步、冲突策略裁决、对账报告、断点续传。
+
+## 用途
+按主键比对源与目标数据集，用内容哈希判定新增/更新/删除，把目标增量同步到与源一致，并产出可核查的同步日志与对账报告。
+
+## 核心功能
+- 增量同步：主键比对 + SHA-256 内容哈希判定更新，CSV/JSON 跨格式规范化比对
+- 冲突策略：source_wins / target_wins / latest_wins（按 updated_at）/ manual（记录待人工处理）
+- 同步日志与对账：条数、变更明细、源/目标整集哈希与逐键差异校验，日志可落盘 JSONL
+- 断点续传：分批同步 + 检查点文件，中断后从已完成批次续跑，源变化自动重跑
+
+## 适用场景
+企业系统间数据同步、报表数据管道落地、系统迁移后的逐键对账、本地文件镜像。
+
+## 安装方式
+Python 3.11+，零第三方依赖。`pip install .` 安装，或 `PYTHONPATH=src python3 -m data_sync_tool.cli sync --source source.json --target target.json` 直接运行。Python API 入口：`from data_sync_tool import SyncEngine, sync_files, sync_files_batched`。
+
+## 变现服务
+可作为数据自动化服务底座：为企业客户交付系统间增量同步、报表数据管道与迁移对账服务。
+
+## 关键文件
+- README.md：完整文档与真实示例输出
+- examples/demo.py：可运行演示
+- src/data_sync_tool/：diff / conflict / sync / report / checkpoint 模块
+- tests/：unittest 测试含随机对照暴力参考实现

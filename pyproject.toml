@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-sync-tool"
+version = "0.1.0"
+description = "Incremental CSV/JSON data sync with conflict strategies, reconciliation reports and resumable checkpoints"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+keywords = ["data-sync", "etl", "reconciliation", "csv", "json", "checkpoint"]
+
+[project.scripts]
+data-sync-tool = "data_sync_tool.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
